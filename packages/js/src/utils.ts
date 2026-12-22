@@ -37,6 +37,8 @@ export async function captureError(function_: () => Promise<any>): Promise<strin
     if (error instanceof Error) {
       return error.message;
     }
+
+    return String(error);
   }
 
   throw new Error('fn succeeded when expected to throw an exception');
